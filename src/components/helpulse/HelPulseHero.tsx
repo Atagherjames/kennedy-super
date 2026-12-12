@@ -11,7 +11,7 @@ export function HelpulseHero() {
                 muted
                 playsInline
                 poster={HELPULSE_HERO_DATA.posterSrc}
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                className="absolute inset-0 h-full w-full object-cover object-[65%_20%]"
             >
                 <source src={HELPULSE_HERO_DATA.videoSrc} type="video/mp4" />
             </video>

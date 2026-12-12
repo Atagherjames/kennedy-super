@@ -11,7 +11,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-header-bg">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-header-bg">
       <div className="flex h-14 w-full items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* Left spacer for balanced centered nav on desktop */}
         <div className="flex items-center lg:w-20">
@@ -79,7 +79,7 @@ export function Navbar() {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="border-t border-slate-100 bg-white px-4 py-3 lg:hidden">
+        <div className="absolute inset-x-0 top-full bg-white px-4 py-3 shadow-md lg:hidden">
           <nav className="flex flex-col gap-2">
             {NAV_LINKS.map((item) => {
               const isActive = pathname === item.href;

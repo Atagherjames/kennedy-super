@@ -10,7 +10,7 @@ export function ContactHero() {
                     alt={CONTACT_HERO_DATA.imageAlt}
                     fill
                     priority
-                    className="object-cover object-center"
+                    className="object-cover object-[center_15%]"
                 />
 
                 {/* Subtle overlay for text contrast */}

@@ -1,0 +1,186 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Check } from "lucide-react";
+import type { ContactFormData } from "@/types/contact";
+
+interface ContactFormPanelProps {
+    data: ContactFormData;
+}
+
+export function ContactFormPanel({ data }: ContactFormPanelProps) {
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
+    const [selectedSubject, setSelectedSubject] = useState(
+        data.subjects[0]
+    );
+    const [message, setMessage] = useState("");
+    const [submitted, setSubmitted] = useState(false);
+
+    function handleSubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        setSubmitted(true);
+        setTimeout(() => setSubmitted(false), 4000);
+    }
+
+    return (
+        <form
+            onSubmit={handleSubmit}
+            className="flex flex-col justify-between px-2 py-4 sm:px-6 sm:py-6 lg:col-span-7"
+        >
+            <div className="space-y-8">
+                {/* Row 1: First Name & Last Name */}
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                    <div className="group">
+                        <label
+                            htmlFor="firstName"
+                            className="block text-xs font-medium text-[#8D8D8D] transition-colors group-focus-within:text-[#011C2A]"
+                        >
+                            {data.firstNameLabel}
+                        </label>
+                        <input
+                            id="firstName"
+                            type="text"
+                            required
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            placeholder={data.firstNamePlaceholder}
+                            className="mt-1.5 w-full border-b border-[#8D8D8D] bg-transparent pb-2 text-sm font-medium text-[#011C2A] placeholder:text-[#8D8D8D] focus:border-[#011C2A] focus:outline-none"
+                        />
+                    </div>
+
+                    <div className="group">
+                        <label
+                            htmlFor="lastName"
+                            className="block text-xs font-medium text-[#011C2A]"
+                        >
+                            {data.lastNameLabel}
+                        </label>
+                        <input
+                            id="lastName"
+                            type="text"
+                            required
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            placeholder={data.lastNamePlaceholder}
+                            className="mt-1.5 w-full border-b border-[#8D8D8D] bg-transparent pb-2 text-sm font-medium text-[#011C2A] placeholder:text-[#8D8D8D] focus:border-[#011C2A] focus:outline-none"
+                        />
+                    </div>
+                </div>
+
+                {/* Row 2: Email & Phone Number */}
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                    <div className="group">
+                        <label
+                            htmlFor="email"
+                            className="block text-xs font-medium text-[#8D8D8D] transition-colors group-focus-within:text-[#011C2A]"
+                        >
+                            {data.emailLabel}
+                        </label>
+                        <input
+                            id="email"
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder={data.emailPlaceholder}
+                            className="mt-1.5 w-full border-b border-[#8D8D8D] bg-transparent pb-2 text-sm font-medium text-[#011C2A] placeholder:text-[#8D8D8D]/70 focus:border-[#011C2A] focus:outline-none"
+                        />
+                    </div>
+
+                    <div className="group">
+                        <label
+                            htmlFor="phone"
+                            className="block text-xs font-medium text-[#011C2A]"
+                        >
+                            {data.phoneLabel}
+                        </label>
+                        <input
+                            id="phone"
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder={data.phonePlaceholder}
+                            className="mt-1.5 w-full border-b border-[#011C2A] bg-transparent pb-2 text-sm font-medium text-[#011C2A] placeholder:text-[#011C2A] focus:border-[#011C2A] focus:outline-none"
+                        />
+                    </div>
+                </div>
+
+                {/* Row 3: Select Subject Radio Group */}
+                <div>
+                    <span className="block text-sm font-bold text-[#011C2A]">
+                        {data.subjectLabel}
+                    </span>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        {data.subjects.map((subject) => {
+                            const isSelected = selectedSubject === subject;
+
+                            return (
+                                <button
+                                    key={subject}
+                                    type="button"
+                                    onClick={() => setSelectedSubject(subject)}
+                                    className="flex cursor-pointer items-center gap-2.5 text-left"
+                                >
+                                    <span
+                                        className={`flex h-4 w-4 items-center justify-center rounded-full transition-colors ${isSelected
+                                            ? "bg-[#011C2A] text-white"
+                                            : "bg-[#E0E0E0] text-transparent"
+                                            }`}
+                                    >
+                                        <Check className="h-2.5 w-2.5 stroke-[3]" />
+                                    </span>
+                                    <span
+                                        className={`text-xs transition-colors ${isSelected
+                                            ? "font-medium text-[#011C2A]"
+                                            : "text-[#011C2A]/85"
+                                            }`}
+                                    >
+                                        {subject}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Row 4: Message */}
+                <div className="group">
+                    <label
+                        htmlFor="message"
+                        className="block text-xs font-medium text-[#8D8D8D] transition-colors group-focus-within:text-[#011C2A]"
+                    >
+                        {data.messageLabel}
+                    </label>
+                    <textarea
+                        id="message"
+                        rows={2}
+                        required
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder={data.messagePlaceholder}
+                        className="mt-2 w-full resize-none border-b border-[#8D8D8D] bg-transparent pb-2 text-sm font-medium text-[#011C2A] placeholder:text-[#8D8D8D] focus:border-[#011C2A] focus:outline-none"
+                    />
+                </div>
+            </div>
+
+            {/* Submit Action */}
+            <div className="mt-10 flex items-center justify-end gap-4">
+                {submitted && (
+                    <span className="text-xs font-medium text-emerald-600">
+                        Message sent! We&apos;ll get back to you shortly.
+                    </span>
+                )}
+
+                <button
+                    type="submit"
+                    className="cursor-pointer rounded-md bg-[#011C2A] px-9 py-3.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#022a3f]"
+                >
+                    {data.submitText}
+                </button>
+            </div>
+        </form>
+    );
+}

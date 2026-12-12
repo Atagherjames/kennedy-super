@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+  --brand-blue: #3b76f6;
+  --nav-link: #171A20;
+  --nav-active-link: #3E6AE1;
+  --nav-active-border: #3762c7;
+  --nav-hover-link: #3E6AE1;
+  --brand-navy: #050b18;
+  --header-bg: #ffffff;
+  --footer-bg: #011c2a;
+  --footer-newsletter-bg: #011621;
+  --footer-newsletter-note: #616161;
+  --footer-copyright: #9ca3af;
+  --footer-divider: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-blue: var(--brand-blue);
+  --color-nav-link: var(--nav-link);
+  --color-nav-active-link: var(--nav-active-link);
+  --color-nav-active-border: var(--nav-active-border);
+  --color-nav-hover-link: var(--nav-hover-link);
+  --color-brand-navy: var(--brand-navy);
+  --color-header-bg: var(--header-bg);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-newsletter-bg: var(--footer-newsletter-bg);
+  --color-footer-newsletter-note: var(--footer-newsletter-note);
+  --color-footer-copyright: var(--footer-copyright);
+  --color-footer-divider: var(--footer-divider);
+  --font-sans: "Ubuntu", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Ubuntu", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+}

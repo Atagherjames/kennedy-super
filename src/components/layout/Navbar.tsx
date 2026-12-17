@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Globe, HelpCircle, Menu, X } from "lucide-react";
+import { Globe, HelpCircle, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/site";
 
 export function Navbar() {
@@ -13,13 +14,17 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-header-bg">
       <div className="flex h-14 w-full items-center justify-between px-4 sm:px-6 lg:px-10">
-        {/* Left spacer for balanced centered nav on desktop */}
+        {/* Left logo on mobile / spacer on desktop */}
         <div className="flex items-center lg:w-20">
-          <Link
-            href="/"
-            className="text-sm font-bold tracking-tight text-nav-link lg:hidden"
-          >
-            KENNEDY GROUP
+          <Link href="/" className="flex items-center lg:hidden">
+            <Image
+              src="/images/logo.png"
+              alt="Kennedy Group"
+              width={90}
+              height={36}
+              className="h-8 w-auto object-contain"
+              priority
+            />
           </Link>
         </div>
 
@@ -51,14 +56,14 @@ export function Navbar() {
           <Link
             href="/contact"
             aria-label="Help and support"
-            className="rounded-full p-1.5 text-nav-link transition-colors hover:bg-slate-100 hover:text-nav-hover-link"
+            className="hidden rounded-full p-1.5 text-nav-link transition-colors hover:bg-slate-100 hover:text-nav-hover-link lg:inline-flex"
           >
             <HelpCircle className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </Link>
           <button
             type="button"
             aria-label="Select language"
-            className="cursor-pointer rounded-full p-1.5 text-nav-link transition-colors hover:bg-slate-100 hover:text-nav-hover-link"
+            className="hidden cursor-pointer rounded-full p-1.5 text-nav-link transition-colors hover:bg-slate-100 hover:text-nav-hover-link lg:inline-flex"
           >
             <Globe className="h-[18px] w-[18px]" strokeWidth={1.75} />
           </button>
@@ -66,13 +71,9 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="cursor-pointer rounded-md p-1.5 text-nav-link hover:bg-slate-100 lg:hidden"
+            className="inline-flex cursor-pointer items-center justify-center rounded-md bg-[#5E6168] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#4b4e54] lg:hidden"
           >
-            {mobileOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
+            {mobileOpen ? <X className="h-4 w-4" /> : "Menu"}
           </button>
         </div>
       </div>

@@ -59,21 +59,23 @@ function SocialBadge({ platform }: { platform: SocialPlatform }) {
 
 export function ContactInfoPanel({ data }: ContactInfoPanelProps) {
     return (
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-[#011C2A] p-7 text-white sm:p-10 lg:col-span-5">
+        <div className="relative order-2 flex flex-col justify-between overflow-hidden rounded-xl bg-[#011C2A] p-7 text-white sm:p-10 lg:order-1 lg:col-span-5">
             {/* Translucent Decorative Circles */}
             <div className="pointer-events-none absolute -top-12 -left-12 h-56 w-56 rounded-full bg-white/10" />
             <div className="pointer-events-none absolute -right-10 -bottom-12 h-44 w-44 rounded-full bg-white/10" />
 
             {/* Top Heading & Details */}
             <div className="relative z-10">
-                <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
-                    {data.heading}
-                </h2>
-                <p className="mt-2 text-sm text-slate-300 sm:text-base">
-                    {data.subheading}
-                </p>
+                <div className="hidden lg:block">
+                    <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
+                        {data.heading}
+                    </h2>
+                    <p className="mt-2 text-sm text-slate-300 sm:text-base">
+                        {data.subheading}
+                    </p>
+                </div>
 
-                <ul className="mt-12 space-y-8 sm:mt-16">
+                <ul className="space-y-7 lg:mt-16 lg:space-y-8">
                     {data.details.map((item) => (
                         <li key={item.id} className="flex items-start gap-4 text-sm">
                             <DetailIcon type={item.icon} />
@@ -95,7 +97,7 @@ export function ContactInfoPanel({ data }: ContactInfoPanelProps) {
             </div>
 
             {/* Bottom Social Icons */}
-            <div className="relative z-10 mt-14 flex items-center gap-5 pt-6 sm:mt-20">
+            <div className="relative z-10 mt-12 flex items-center justify-center gap-5 pt-6 sm:mt-20 lg:justify-start">
                 {data.socials.map((social) => (
                     <a
                         key={social.id}

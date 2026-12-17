@@ -4,7 +4,7 @@ import { WATCHMAN_HERO_DATA } from "@/data/watchman";
 
 export function WatchmanHero() {
     return (
-        <section className="relative flex min-h-[500px] w-full items-end justify-center overflow-hidden bg-slate-900 pb-20 sm:min-h-[580px] sm:pb-24 lg:min-h-[640px] lg:pb-28">
+        <section className="relative flex min-h-[460px] w-full items-center justify-center overflow-hidden bg-slate-900 py-16 sm:min-h-[580px] sm:items-end sm:py-0 sm:pb-24 lg:min-h-[640px] lg:pb-28">
             {/* Background Image */}
             <Image
                 src={WATCHMAN_HERO_DATA.bgImageSrc}

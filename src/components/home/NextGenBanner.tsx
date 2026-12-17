@@ -8,6 +8,7 @@ export function NextGenBanner() {
         src={NEXT_GEN_DATA.image}
         alt="Next generation security operations"
         fill
+        quality={95}
         className="object-cover opacity-35"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#040a18]/90 via-[#040a18]/75 to-transparent" />

@@ -16,6 +16,8 @@
   --footer-newsletter-note: #616161;
   --footer-copyright: #9ca3af;
   --footer-divider: #ffffff;
+  --legacy-card-bg: #f4f4f4;
+  --legacy-heading-gradient: linear-gradient(90deg, #171a20 0%, #3e6ae1 50%, #171a20 100%);
 }
 
 @theme inline {
@@ -33,6 +35,7 @@
   --color-footer-newsletter-note: var(--footer-newsletter-note);
   --color-footer-copyright: var(--footer-copyright);
   --color-footer-divider: var(--footer-divider);
+  --color-legacy-card-bg: var(--legacy-card-bg);
   --font-sans: "Ubuntu", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
 }

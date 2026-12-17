@@ -28,17 +28,25 @@ export interface AboutFounderData {
     portraitAlt: string;
 }
 
-export interface AboutPillarTab {
-    id: "mission" | "vision" | "values";
-    label: string;
+export interface AboutApproachItem {
+    title: string;
     description: string;
-    graphicSrc: string;
-    graphicAlt: string;
 }
 
-export interface AboutPillarsData {
+export interface AboutPillarTab {
+    id: "mission" | "vision" | "approach";
+    label: string;
     eyebrow: string;
     headingBold: string;
     headingRegular: string;
+    description?: string;
+    bullets?: string[];
+    pillars?: AboutApproachItem[];
+    graphicSrc: string;
+    graphicAlt: string;
+    isCardGraphic?: boolean;
+}
+
+export interface AboutPillarsData {
     tabs: AboutPillarTab[];
 }

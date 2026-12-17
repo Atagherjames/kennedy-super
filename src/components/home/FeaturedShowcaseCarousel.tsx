@@ -11,7 +11,7 @@ export function FeaturedShowcaseCarousel() {
   return (
     <section
       aria-label="Featured solutions"
-      className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-[1440px] px-3 pb-16 pt-4 sm:px-5 lg:px-6"
     >
       <EmblaCarousel<FeaturedSlideData>
         items={FEATURED_SLIDES}
@@ -20,12 +20,14 @@ export function FeaturedShowcaseCarousel() {
         slideClassName="pl-4 flex-[0_0_90%] sm:flex-[0_0_82%] lg:flex-[0_0_78%]"
         dotsPosition="below"
         dotsVariant="dark"
+        autoPlay
         renderItem={(slide) => (
           <div className="relative h-[380px] w-full overflow-hidden rounded-lg sm:h-[440px]">
             <Image
               src={slide.image}
               alt={slide.title}
               fill
+              quality={100}
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/25" />

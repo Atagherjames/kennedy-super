@@ -37,17 +37,21 @@ export const QUICK_LINKS: FooterLink[] = [
 export const CONTACT_ITEMS: ContactItem[] = [
   {
     id: "phone",
-    text: "+234 800 123 4567",
-    href: "tel:+2348001234567",
+    text: "0818956071",
+    href: "tel:0818956071",
     icon: "phone",
   },
   {
     id: "email",
-    text: "info@kkennedygroupco.com",
-    href: "mailto:info@kkennedygroupco.com",
+    text: "info@kennedygroupco.com",
+    href: "mailto:info@kennedygroupco.com",
     icon: "email",
   },
-  { id: "address", text: "132 Abuja, Nigeria.", icon: "location" },
+  {
+    id: "nigeria-office",
+    text: "Nigeria Office: No. 22 B-Close, 32 Crescent Behind Evelyn Event Center, Off 3rd Avenue Gwarinpa, FCT, Abuja, Nigeria",
+    icon: "location",
+  },
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [

@@ -27,11 +27,11 @@ export function StoreBadges({
       title: "text-sm",
     },
     lg: {
-      container: "gap-4",
-      button: "h-14 min-w-[180px] px-5 rounded-xl gap-3",
-      icon: "h-8 w-8",
-      subtext: "text-[11px] text-white/80",
-      title: "text-base",
+      container: "flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4",
+      button: "h-12 min-w-[164px] px-4 rounded-xl gap-2.5 sm:h-14 sm:min-w-[180px] sm:px-5 sm:gap-3",
+      icon: "h-6 w-6 sm:h-8 sm:w-8",
+      subtext: "text-[10px] text-white/80 sm:text-[11px]",
+      title: "text-sm sm:text-base",
     },
   }[size];
 

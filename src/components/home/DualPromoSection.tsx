@@ -7,7 +7,7 @@ export function DualPromoSection() {
   const { helpulse, watchman } = DUAL_PROMO_DATA;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <section className="mx-auto w-full max-w-[1440px] px-3 py-8 sm:px-5 lg:px-6">
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {/* Card 1: Get Helpulse App */}
         <div className="grid grid-cols-1 overflow-hidden rounded-lg bg-[#f3f5f8] sm:grid-cols-12">
@@ -28,7 +28,7 @@ export function DualPromoSection() {
               />
             </div>
           </div>
-          <div className="relative min-h-[180px] sm:col-span-5">
+          <div className="relative order-first min-h-[200px] sm:order-last sm:col-span-5 sm:min-h-[180px]">
             <Image
               src={helpulse.image}
               alt={helpulse.imageAlt}
@@ -58,7 +58,7 @@ export function DualPromoSection() {
               </Link>
             </div>
           </div>
-          <div className="relative min-h-[180px] sm:col-span-5">
+          <div className="relative order-first min-h-[200px] sm:order-last sm:col-span-5 sm:min-h-[180px]">
             <Image
               src={watchman.image}
               alt={watchman.imageAlt}

@@ -3,7 +3,7 @@ import { WATCHMAN_SERVICES_DATA } from "@/data/watchman";
 
 export function WatchmanServices() {
     return (
-        <section className="relative w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
+        <section className="relative w-full overflow-hidden bg-white pt-14 pb-24 sm:py-20 lg:py-24">
             <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
                 {/* Left Services List */}
                 <div className="lg:col-span-6">

@@ -18,19 +18,26 @@ export const CONTACT_INFO_DATA: ContactInfoData = {
         {
             id: "phone",
             icon: "phone",
-            label: "+1012 3456 789",
-            href: "tel:+10123456789",
+            label: "0818956071",
+            href: "tel:0818956071",
         },
         {
             id: "email",
             icon: "mail",
-            label: "demo@gmail.com",
-            href: "mailto:demo@gmail.com",
+            label: "info@kennedygroupco.com",
+            href: "mailto:info@kennedygroupco.com",
         },
         {
-            id: "address",
+            id: "malaysia-office",
             icon: "location",
-            label: "132 Dartmouth Street Boston, Massachusetts 02156 United States",
+            label:
+                "Malaysia Office: Kennedy Amadi Holdings Sdn Bhd No.2750 Jalan Changkat Permata, Taman Permata, 53100 Kuala Lumpur, Malaysia",
+        },
+        {
+            id: "nigeria-office",
+            icon: "location",
+            label:
+                "Nigeria Office: No. 22 B-Close, 32 Crescent Behind Evelyn Event Center, Off 3rd Avenue Gwarinpa, FCT, Abuja, Nigeria",
         },
     ],
     socials: [
@@ -57,17 +64,17 @@ export const CONTACT_INFO_DATA: ContactInfoData = {
 
 export const CONTACT_FORM_DATA: ContactFormData = {
     firstNameLabel: "First Name",
-    firstNamePlaceholder: "|",
+    firstNamePlaceholder: "",
     lastNameLabel: "Last Name",
-    lastNamePlaceholder: "Doe",
+    lastNamePlaceholder: "",
     emailLabel: "Email",
     emailPlaceholder: "",
     phoneLabel: "Phone Number",
-    phonePlaceholder: "+1 012 3456 789",
+    phonePlaceholder: "",
     subjectLabel: "Select Subject?",
     subjects: [
         "General Inquiry",
-        "SecureTribe",
+        "Secure Tribe",
         "Helpulse",
         "Maximum Watchman",
     ],

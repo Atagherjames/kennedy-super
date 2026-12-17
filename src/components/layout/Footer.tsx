@@ -72,7 +72,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-footer-bg text-slate-200">
+    <footer className="hidden bg-footer-bg text-slate-200 md:block">
       <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:px-8">
         <div className="border-t-[0.94px] border-footer-divider pt-8">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">

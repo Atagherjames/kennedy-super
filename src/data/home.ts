@@ -13,14 +13,43 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Kennedy Group corporate reception and security personnel",
   },
   {
-    id: "hero-command",
-    image: "/images/next-gen-bg.svg",
-    alt: "24/7 intelligent security operations center",
+    id: "hero-watchman",
+    image: "/images/watchman-hero.png",
+    alt: "Maximum Watchman security personnel",
+    title: "Maximum Watchman",
+    subtitle:
+      "Professional security personnel providing presence, vigilance and protection.",
+    actions: [
+      { label: "Deploy Personnel", href: "/contact?service=manned", variant: "primary" },
+      { label: "Learn More", href: "/watchman", variant: "light" },
+    ],
   },
   {
-    id: "hero-surveillance",
-    image: "/images/service-surveillance.svg",
-    alt: "Smart access control and surveillance lobby",
+    id: "hero-helpulse",
+    image: "/images/pulse.png",
+    alt: "Helpulse personal safety mobile app",
+    title: "Helpulse",
+    subtitle: "From Threat to Help - in Seconds",
+    actions: [
+      { label: "Get Helpulse", href: "/helpulse", variant: "primary" },
+      { label: "Learn More", href: "/helpulse", variant: "light" },
+    ],
+  },
+  {
+    id: "hero-secure-tribe",
+    image: "/images/secure-tribe.png",
+    alt: "SecureTribe security by design and architecture",
+    title: "Secure Tribe",
+    subtitle:
+      "We Study Site, Building Plans and Develop Security Architecture",
+    actions: [
+      {
+        label: "Request Consultation",
+        href: "/contact?service=secure-tribe",
+        variant: "primary",
+      },
+      { label: "Learn More", href: "/secure-tribe", variant: "light" },
+    ],
   },
 ];
 
@@ -38,7 +67,8 @@ export const LEGACY_DATA = {
     { label: "Book Consultation", href: "/contact", variant: "dark" },
     { label: "Learn More", href: "/about", variant: "light" },
   ] satisfies ActionButton[],
-  image: "/images/legacy-cyber.svg",
+  video: "/videos/legacy-cyber.mp4",
+  image: "/images/home-security.png",
   imageAlt: "Digital security and cyber protection interface",
 };
 
@@ -49,7 +79,7 @@ export const SERVICES_SLIDES: ServiceCardData[] = [
     title: "Surveillance",
     description:
       "Intelligent CCTV with facial recognition, intrusion and people detection.",
-    image: "/images/service-surveillance.svg",
+    image: "/images/Picture → Model Y L.png",
     actions: [
       { label: "Request quote", href: "/contact?service=cctv", variant: "primary" },
       { label: "Learn More", href: "/watchman#surveillance", variant: "light" },
@@ -61,7 +91,7 @@ export const SERVICES_SLIDES: ServiceCardData[] = [
     title: "Physical Security",
     description:
       "Professional security personnel deployed for estates, offices, and VIPs.",
-    image: "/images/service-physical.svg",
+    image: "/images/watchman-hero.png",
     actions: [
       {
         label: "Deploy Personnel",
@@ -77,7 +107,7 @@ export const SERVICES_SLIDES: ServiceCardData[] = [
     title: "Access Control",
     description:
       "Biometric turnstiles, ANPR gates, and visitor management systems.",
-    image: "/images/hero-lobby.svg",
+    image: "/images/hero.png",
     actions: [
       { label: "Request quote", href: "/contact?service=access", variant: "primary" },
       { label: "Learn More", href: "/watchman#access", variant: "light" },
@@ -89,7 +119,7 @@ export const SERVICES_SLIDES: ServiceCardData[] = [
     title: "Rapid Response",
     description:
       "24/7 armed and tactical response teams connected to live command.",
-    image: "/images/next-gen-bg.svg",
+    image: "/images/contact-hero.png",
     actions: [
       { label: "Request quote", href: "/contact?service=response", variant: "primary" },
       { label: "Learn More", href: "/watchman#response", variant: "light" },
@@ -101,7 +131,7 @@ export const SERVICES_SLIDES: ServiceCardData[] = [
     title: "Personal Safety",
     description:
       "Instant SOS alerts, live location sharing, and community safety tools.",
-    image: "/images/helpulse-showcase.svg",
+    image: "/images/pulse.png",
     actions: [
       { label: "Get Helpulse", href: "/helpulse", variant: "primary" },
       { label: "Learn More", href: "/helpulse", variant: "light" },
@@ -111,7 +141,7 @@ export const SERVICES_SLIDES: ServiceCardData[] = [
 
 export const NEXT_GEN_DATA = {
   title: "Building the Next\nGeneration of Security",
-  image: "/images/next-gen-bg.svg",
+  image: "/images/kennedy-command-center.png",
   tags: [
     "Smart Homes",
     "Safe Communities",
@@ -128,7 +158,7 @@ export const DUAL_PROMO_DATA = {
     title: "Get Helpulse App",
     description:
       "Personal and community safety technology designed to help people",
-    image: "/images/promo-helpulse-phone.svg",
+    image: "/images/pulse.png",
     imageAlt: "Helpulse mobile safety app preview",
     googlePlayHref: "#google-play",
     appStoreHref: "#app-store",
@@ -137,7 +167,7 @@ export const DUAL_PROMO_DATA = {
     title: "Secure what matters",
     description:
       "Maximum Watchman provides the human layer of the Kennedy group security",
-    image: "/images/promo-watchman-team.svg",
+    image: "/images/watchman-team-2.png",
     imageAlt: "Maximum Watchman trained security personnel",
     cta: {
       label: "Deploy Security personnel",
@@ -152,7 +182,7 @@ export const FEATURED_SLIDES: FeaturedSlideData[] = [
     title: "HELPULSE — IN YOUR HAND.",
     description:
       "Personal and community safety technology designed to help people stay informed, connected and better prepared.",
-    image: "/images/helpulse-showcase.svg",
+    image: "/images/pulse.png",
     showStoreBadges: true,
   },
   {
@@ -160,7 +190,7 @@ export const FEATURED_SLIDES: FeaturedSlideData[] = [
     title: "MAXIMUM SECURITY AT THE GATE.",
     description:
       "Professional security personnel trained to protect estates, corporate campuses, and high-value assets.",
-    image: "/images/service-physical.svg",
+    image: "/images/watchman-hero.png",
     action: {
       label: "Deploy Security Personnel",
       href: "/watchman",
@@ -172,7 +202,7 @@ export const FEATURED_SLIDES: FeaturedSlideData[] = [
     title: "SECURE TRIBE — CONNECTED PROTECTION.",
     description:
       "Real-time community intelligence and rapid coordination when every second counts.",
-    image: "/images/next-gen-bg.svg",
+    image: "/images/secure-tribe.png",
     action: {
       label: "Explore Secure Tribe",
       href: "/secure-tribe",

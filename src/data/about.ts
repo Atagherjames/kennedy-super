@@ -48,33 +48,67 @@ export const ABOUT_FOUNDER_DATA: AboutFounderData = {
 };
 
 export const ABOUT_PILLARS_DATA: AboutPillarsData = {
-    eyebrow: "What Drives Us",
-    headingBold: "DETER CRIME.",
-    headingRegular: "REDUCE VULNERABILITY",
     tabs: [
         {
             id: "mission",
             label: "Our Mission",
+            eyebrow: "About Mission",
+            headingBold: "DETER CRIME.",
+            headingRegular: "REDUCE VULNERABILITY",
             description:
                 "To bring together professional security services, security architecture, intelligent technology and community awareness to make people and their communities safer.",
             graphicSrc: "/images/mission.png",
             graphicAlt: "Our Mission target illustration",
+            isCardGraphic: true,
         },
         {
             id: "vision",
             label: "Our Vision",
+            eyebrow: "About Vision",
+            headingBold: "SMARTER HOMES.",
+            headingRegular: "SAFER COMMUNITIES",
             description:
-                "To become the foremost integrated security and safety ecosystem across Africa—combining human discipline, resilient architecture, and real-time intelligence.",
-            graphicSrc: "/images/mission.png",
+                "To build a future where security is integrated into everyday life—supported by trained professionals, intelligent technology and connected communities.",
+            graphicSrc: "/images/vision.png",
             graphicAlt: "Our Vision illustration",
         },
         {
-            id: "values",
-            label: "Our Core Values",
-            description:
-                "Integrity, vigilance, innovation, and accountability guide every officer we deploy, every structure we fortify, and every life we help protect.",
-            graphicSrc: "/images/mission.png",
-            graphicAlt: "Our Core Values illustration",
+            id: "approach",
+            label: "Our Approach",
+            eyebrow: "About Approach",
+            headingBold: "THE BEST SECURITY",
+            headingRegular: "WORKS TOGETHER.",
+            bullets: [
+                "Trained personnel provides vigilance and judgment.",
+                "Security architecture reduces vulnerabilities.",
+                "Technology improves awareness and monitoring.",
+                "Connected communities strengthen the flow of information.",
+                "Together, these capabilities form our approach to protection.",
+            ],
+            pillars: [
+                {
+                    title: "HUMAN PROTECTION",
+                    description:
+                        "Professional security personnel providing vigilance, presence and protection.",
+                },
+                {
+                    title: "SECURITY ARCHITECTURE",
+                    description:
+                        "Identifying vulnerabilities and integrating security into the places where people live and work.",
+                },
+                {
+                    title: "CONNECTED TECHNOLOGY",
+                    description:
+                        "Using monitoring systems, cameras, alarms, sensors, applications and intelligent technology to improve awareness and protection.",
+                },
+                {
+                    title: "COMMUNITY AWARENESS",
+                    description:
+                        "Giving people better ways to stay informed, share relevant information and participate in their own safety",
+                },
+            ],
+            graphicSrc: "/images/mission-image (1).png",
+            graphicAlt: "Our Approach connected security shield illustration",
         },
     ],
 };

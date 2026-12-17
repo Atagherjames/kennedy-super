@@ -15,6 +15,8 @@ interface EmblaCarouselProps<T> {
   dotsPosition?: "overlay" | "below" | "none";
   dotsVariant?: "light" | "dark";
   arrowsClassName?: string;
+  autoPlay?: boolean;
+  autoPlayInterval?: number;
 }
 
 export function EmblaCarousel<T>({
@@ -27,15 +29,19 @@ export function EmblaCarousel<T>({
   dotsPosition = "below",
   dotsVariant = "dark",
   arrowsClassName = "",
+  autoPlay = false,
+  autoPlayInterval = 5000,
 }: EmblaCarouselProps<T>) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
+    // loop: false,
     align: "start",
     ...options,
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+  const [isPaused, setIsPaused] = useState(false);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -61,8 +67,22 @@ export function EmblaCarousel<T>({
     [emblaApi]
   );
 
+  useEffect(() => {
+    if (!emblaApi || !autoPlay || isPaused || items.length <= 1) return;
+    const timer = window.setInterval(() => {
+      emblaApi.scrollNext();
+    }, autoPlayInterval);
+    return () => window.clearInterval(timer);
+  }, [emblaApi, autoPlay, autoPlayInterval, isPaused, items.length, selectedIndex]);
+
   return (
-    <div className="relative">
+    <div
+      className="relative w-full"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setIsPaused(false)}
+    >
       <div className="relative overflow-hidden" ref={emblaRef}>
         <div className={`flex ${containerClassName}`}>
           {items.map((item, index) => (

@@ -8,6 +8,8 @@ export interface HeroSlide {
   image: string;
   alt: string;
   title?: string;
+  subtitle?: string;
+  actions?: ActionButton[];
 }
 
 export interface StatItem {

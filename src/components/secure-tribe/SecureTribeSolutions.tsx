@@ -23,7 +23,7 @@ export function SecureTribeSolutions() {
                     </span>
                 </h2>
 
-                <div className="mt-8 grid max-w-2xl grid-cols-1 gap-x-12 gap-y-2.5 sm:grid-cols-2">
+                <div className="mt-8 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-2.5 sm:gap-x-12">
                     <ul className="space-y-2.5 text-sm text-slate-100 sm:text-base">
                         {SECURE_TRIBE_SOLUTIONS_DATA.leftColumn.map((item) => (
                             <li key={item} className="flex items-start gap-2.5">

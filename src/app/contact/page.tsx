@@ -1,26 +1,15 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ContactHero } from "@/components/contact/ContactHero";
 import { ContactCardSection } from "@/components/contact/ContactCardSection";
 
-export async function generateMetadata({
-    searchParams,
-}: {
-    searchParams: Promise<{ type?: string }>;
-}): Promise<Metadata> {
-    const { type } = await searchParams;
-    const isConsultation = type === "consultation";
+export const metadata: Metadata = {
+    title: "Contact Us | Kennedy Group",
+    description:
+        "Reach out to Kennedy Group Security, Surveillance & Personal Protection.",
+};
 
-    return {
-        title: isConsultation
-            ? "Book a Consultation | Kennedy Group"
-            : "Contact Us | Kennedy Group",
-        description: isConsultation
-            ? "Schedule a security consultation with Kennedy Group Security, Surveillance & Personal Protection."
-            : "Any question or remarks? Reach out to Kennedy Group Security, Surveillance & Personal Protection.",
-    };
-}
-
-export default async function ContactPage({
+async function ContactContent({
     searchParams,
 }: {
     searchParams: Promise<{ type?: string }>;
@@ -33,5 +22,17 @@ export default async function ContactPage({
             <ContactHero isConsultation={isConsultation} />
             <ContactCardSection isConsultation={isConsultation} />
         </>
+    );
+}
+
+export default function ContactPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ type?: string }>;
+}) {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-white" />}>
+            <ContactContent searchParams={searchParams} />
+        </Suspense>
     );
 }

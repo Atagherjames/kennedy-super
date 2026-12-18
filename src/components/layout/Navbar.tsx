@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Globe, HelpCircle, X } from "lucide-react";
+import { X } from "lucide-react";
 import { NAV_LINKS } from "@/data/site";
 
 export function Navbar() {
@@ -13,16 +13,16 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-100 bg-header-bg">
-      <div className="flex h-14 w-full items-center justify-between px-4 sm:px-6 lg:px-10">
-        {/* Left logo on mobile / spacer on desktop */}
-        <div className="flex items-center lg:w-20">
-          <Link href="/" className="flex items-center lg:hidden">
+      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-10">
+        {/* Logo (Mobile & Desktop) */}
+        <div className="flex items-center lg:w-48">
+          <Link href="/" className="flex items-center">
             <Image
               src="/images/logo.png"
               alt="Kennedy Group"
-              width={90}
-              height={36}
-              className="h-8 w-auto object-contain"
+              width={120}
+              height={48}
+              className="h-9 w-auto object-contain lg:h-11"
               priority
             />
           </Link>
@@ -51,22 +51,14 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Utility Icons & Mobile Menu Button */}
-        <div className="flex items-center justify-end gap-2 lg:w-20">
+        {/* Right CTA Button (Desktop) & Mobile Menu Button */}
+        <div className="flex items-center justify-end gap-2 lg:w-48">
           <Link
-            href="/contact"
-            aria-label="Help and support"
-            className="hidden rounded-full p-1.5 text-nav-link transition-colors hover:bg-slate-100 hover:text-nav-hover-link lg:inline-flex"
+            href="/contact?type=consultation"
+            className="hidden h-9 items-center justify-center rounded-md bg-black px-4 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-slate-800 lg:inline-flex"
           >
-            <HelpCircle className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            Book Consultation
           </Link>
-          <button
-            type="button"
-            aria-label="Select language"
-            className="hidden cursor-pointer rounded-full p-1.5 text-nav-link transition-colors hover:bg-slate-100 hover:text-nav-hover-link lg:inline-flex"
-          >
-            <Globe className="h-[18px] w-[18px]" strokeWidth={1.75} />
-          </button>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}

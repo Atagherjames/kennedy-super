@@ -1,7 +1,16 @@
 import Image from "next/image";
 import { CONTACT_HERO_DATA } from "@/data/contact";
 
-export function ContactHero() {
+interface ContactHeroProps {
+    isConsultation?: boolean;
+}
+
+export function ContactHero({ isConsultation = false }: ContactHeroProps) {
+    const title = isConsultation ? "Book a Consultation" : CONTACT_HERO_DATA.title;
+    const subtitle = isConsultation
+        ? "Schedule a session with our team to discuss your security needs."
+        : CONTACT_HERO_DATA.subtitle;
+
     return (
         <section className="relative w-full bg-white">
             <div className="relative h-[400px] w-full overflow-hidden rounded-b-[28px] sm:h-[460px] lg:h-[520px]">
@@ -19,10 +28,10 @@ export function ContactHero() {
                 {/* Centered Heading & Subtitle */}
                 <div className="relative z-10 flex flex-col items-center px-4 pt-12 text-center sm:pt-16 lg:pt-20">
                     <h1 className="text-3xl font-bold tracking-tight text-[#011C2A] sm:text-4xl lg:text-[42px]">
-                        {CONTACT_HERO_DATA.title}
+                        {title}
                     </h1>
                     <p className="mt-2.5 max-w-md text-sm font-medium text-[#171A20]/85 sm:text-base">
-                        {CONTACT_HERO_DATA.subtitle}
+                        {subtitle}
                     </p>
                 </div>
 

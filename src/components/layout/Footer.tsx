@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone } from "lucide-react";
@@ -13,6 +14,7 @@ import {
 import type { ContactItem, FooterLink } from "@/types/home";
 
 const HIDDEN_FOOTER_ROUTES = ["/helpulse"];
+const SNAP_ROUTES = ["/watchman", "/secure-tribe"];
 
 function ContactIcon({ icon }: { icon: ContactItem["icon"] }) {
   switch (icon) {
@@ -64,6 +66,8 @@ export function Footer() {
     return null;
   }
 
+  const isSnapPage = SNAP_ROUTES.includes(pathname);
+
   function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!email.trim()) return;
@@ -72,8 +76,24 @@ export function Footer() {
   }
 
   return (
-    <footer className="hidden bg-footer-bg text-slate-200 md:block">
-      <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 lg:px-8">
+    <footer
+      className={`relative z-[60] hidden bg-footer-bg text-slate-200 md:block ${isSnapPage ? "lg:snap-end" : ""
+        }`}
+    >
+      <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
+        {/* Top Company Logo on the Left */}
+        <div className="mb-8 flex items-center">
+          <Link href="/" className="inline-flex items-center">
+            <Image
+              src="/images/logo.png"
+              alt="Kennedy Group"
+              width={140}
+              height={56}
+              className="h-11 w-auto object-contain"
+            />
+          </Link>
+        </div>
+
         <div className="border-t-[0.94px] border-footer-divider pt-8">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
             {/* Reach us */}
@@ -153,7 +173,7 @@ export function Footer() {
                   </p>
                 ) : (
                   <p className="mt-4 text-[11px] leading-relaxed text-footer-newsletter-note">
-                    * Will send you weekly updates for your better tool
+                    - Will send you weekly updates for your better tool
                     management.
                   </p>
                 )}

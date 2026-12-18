@@ -3,7 +3,7 @@ import { SECURE_TRIBE_INTRO_DATA } from "@/data/secureTribe";
 
 export function SecureTribeIntro() {
     return (
-        <section className="relative w-full overflow-hidden bg-slate-900 py-16 sm:py-20 lg:py-24">
+        <section className="relative flex min-h-[calc(100vh-4rem)] w-full items-center overflow-hidden bg-slate-900 py-16 sm:py-20 lg:py-24">
             {/* Background Image */}
             <Image
                 src={SECURE_TRIBE_INTRO_DATA.bgImageSrc}
@@ -14,7 +14,7 @@ export function SecureTribeIntro() {
             <div className="absolute inset-0 bg-black/50" />
 
             {/* Content Grid */}
-            <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-12 items-center gap-4 px-5 sm:gap-10 sm:px-10 lg:px-16">
+            <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-12 items-center gap-4 px-5 sm:gap-10 sm:px-10 lg:px-16">
                 {/* Left Copy */}
                 <div className="col-span-7">
                     <h2 className="text-lg leading-tight font-bold text-white sm:text-3xl lg:text-4xl">

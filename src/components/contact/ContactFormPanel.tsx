@@ -1,24 +1,37 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check } from "lucide-react";
 import { ContactFormFeedback } from "@/components/contact/ContactFormFeedback";
 import type { ContactFormData } from "@/types/contact";
 
 interface ContactFormPanelProps {
     data: ContactFormData;
+    isConsultation?: boolean;
 }
 
-export function ContactFormPanel({ data }: ContactFormPanelProps) {
+export function ContactFormPanel({
+    data,
+    isConsultation = false,
+}: ContactFormPanelProps) {
+    const defaultSubject = isConsultation
+        ? data.subjects.find((s) => s.toLowerCase().includes("consult")) ??
+        data.subjects[0]
+        : data.subjects[0];
+
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [phone, setPhone] = useState("");
-    const [selectedSubject, setSelectedSubject] = useState(
-        data.subjects[0]
-    );
+    const [selectedSubject, setSelectedSubject] = useState(defaultSubject);
     const [message, setMessage] = useState("");
-    const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+    const [status, setStatus] = useState<"idle" | "submitting" | "success">(
+        "idle"
+    );
+
+    useEffect(() => {
+        setSelectedSubject(defaultSubject);
+    }, [defaultSubject]);
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -35,7 +48,7 @@ export function ContactFormPanel({ data }: ContactFormPanelProps) {
         setLastName("");
         setEmail("");
         setPhone("");
-        setSelectedSubject(data.subjects[0]);
+        setSelectedSubject(defaultSubject);
         setMessage("");
         setStatus("idle");
     }
@@ -188,7 +201,11 @@ export function ContactFormPanel({ data }: ContactFormPanelProps) {
                             required
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
-                            placeholder={data.messagePlaceholder}
+                            placeholder={
+                                isConsultation
+                                    ? "Tell us about your security needs and preferred time..."
+                                    : data.messagePlaceholder
+                            }
                             className="mt-2 w-full resize-none border-b border-[#8D8D8D] bg-transparent pb-2 text-sm font-medium text-[#011C2A] placeholder:text-[#8D8D8D] focus:border-[#011C2A] focus:outline-none"
                         />
                     </div>
@@ -201,7 +218,7 @@ export function ContactFormPanel({ data }: ContactFormPanelProps) {
                         disabled={status === "submitting"}
                         className="cursor-pointer rounded-md bg-[#011C2A] px-9 py-3.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-[#022a3f] disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                        {data.submitText}
+                        {isConsultation ? "Book Consultation" : data.submitText}
                     </button>
                 </div>
             </form>

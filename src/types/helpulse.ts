@@ -1,9 +1,16 @@
+export interface HelpulseSlide {
+    id: string;
+    align: "left" | "center";
+    heading?: string;
+    titleLines?: string[];
+    bullets?: { label: string; text: string }[];
+    subtitle?: string;
+}
+
 export interface HelpulseHeroData {
     videoSrc: string;
     posterSrc: string;
-    titleLine1: string;
-    titleLine2: string;
-    titleLine3: string;
     googlePlayHref: string;
     appStoreHref: string;
+    slides: HelpulseSlide[];
 }

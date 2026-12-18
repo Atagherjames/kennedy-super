@@ -6,7 +6,7 @@ import type {
 } from "@/types/secureTribe";
 
 export const SECURE_TRIBE_HERO_DATA: SecureTribeHeroData = {
-    videoSrc: "/videos/secure-tribe-hero.mp4",
+    videoSrc: "/videos/secure-tribe.mp4",
     posterSrc: "/images/secure-tribe.png",
     titleLine1: "SECURE TRIBE",
     titleLine2: "SECURITY BY DESIGN AND",

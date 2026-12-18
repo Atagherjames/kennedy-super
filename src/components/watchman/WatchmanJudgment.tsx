@@ -28,8 +28,8 @@ const THEME_STYLES: Record<
 
 export function WatchmanJudgment() {
     return (
-        <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
-            <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+        <section className="flex min-h-[calc(100vh-4rem)] w-full items-center bg-white py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16">
                 {/* Section Header */}
                 <div className="text-center">
                     <p className="text-xs font-medium text-[#3E6AE1] sm:text-sm">
@@ -48,14 +48,12 @@ export function WatchmanJudgment() {
 
                         return (
                             <div key={pillar.id} className="flex flex-col items-center">
-                                {/* Top Pill Label */}
                                 <span
                                     className={`rounded-sm px-6 py-1.5 text-[11px] font-bold tracking-wider uppercase ${styles.bg} ${styles.badgeText}`}
                                 >
                                     {pillar.tag}
                                 </span>
 
-                                {/* Vertical Dumbbell Connector (Bigger Rounded Heads + 5px Bar Width) */}
                                 <div className="flex flex-col items-center">
                                     <span
                                         className="-mt-1.5 z-10 h-4 w-4 rounded-full"
@@ -71,7 +69,6 @@ export function WatchmanJudgment() {
                                     />
                                 </div>
 
-                                {/* Card Body */}
                                 <div
                                     className={`flex min-h-[155px] w-full items-center justify-center rounded-xl px-6 py-7 text-center ${styles.bg}`}
                                 >

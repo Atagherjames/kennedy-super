@@ -45,7 +45,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     actions: [
       {
         label: "Request Consultation",
-        href: "/contact?service=secure-tribe",
+        href: "/contact?type=consultation&service=secure-tribe",
         variant: "primary",
       },
       { label: "Learn More", href: "/secure-tribe", variant: "light" },
@@ -64,7 +64,7 @@ export const LEGACY_DATA = {
     { value: "3000 +", label: "Homes protected & People rescued" },
   ] satisfies StatItem[],
   actions: [
-    { label: "Book Consultation", href: "/contact", variant: "dark" },
+    { label: "Book Consultation", href: "/contact?type=consultation", variant: "dark" },
     { label: "Learn More", href: "/about", variant: "light" },
   ] satisfies ActionButton[],
   video: "/videos/legacy-cyber.mp4",
@@ -171,7 +171,7 @@ export const DUAL_PROMO_DATA = {
     imageAlt: "Maximum Watchman trained security personnel",
     cta: {
       label: "Deploy Security personnel",
-      href: "/watchman",
+      href: "/contact?service=manned",
     },
   },
 };
@@ -193,7 +193,7 @@ export const FEATURED_SLIDES: FeaturedSlideData[] = [
     image: "/images/watchman-hero.png",
     action: {
       label: "Deploy Security Personnel",
-      href: "/watchman",
+      href: "/contact?service=manned",
       variant: "primary",
     },
   },

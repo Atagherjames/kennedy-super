@@ -4,7 +4,7 @@ import { SECURE_TRIBE_CTA_DATA } from "@/data/secureTribe";
 
 export function SecureTribeCta() {
     return (
-        <section className="relative flex min-h-[380px] w-full items-center overflow-hidden bg-slate-950 py-20 sm:min-h-[430px] sm:py-24">
+        <section className="relative flex min-h-[calc(100vh-4rem)] w-full items-center overflow-hidden bg-slate-950 py-20 sm:py-24">
             {/* Background Surveillance Camera Image */}
             <Image
                 src={SECURE_TRIBE_CTA_DATA.bgImageSrc}

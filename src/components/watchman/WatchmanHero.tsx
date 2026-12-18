@@ -4,21 +4,18 @@ import { WATCHMAN_HERO_DATA } from "@/data/watchman";
 
 export function WatchmanHero() {
     return (
-        <section className="relative flex min-h-[460px] w-full items-center justify-center overflow-hidden bg-slate-900 py-16 sm:min-h-[580px] sm:items-end sm:py-0 sm:pb-24 lg:min-h-[640px] lg:pb-28">
-            {/* Background Image */}
+        <section className="relative flex min-h-[calc(100vh-4rem)] w-full items-end justify-center overflow-hidden bg-slate-900 px-6 pb-16 lg:pb-24">
             <Image
                 src={WATCHMAN_HERO_DATA.bgImageSrc}
                 alt="Maximum Watchman security officers"
                 fill
                 priority
-                className="object-cover object-[center_20%]"
+                className="object-cover object-top"
             />
 
-            {/* Bottom Gradient Overlay so Faces Stay Clear & Text Remains Crisp */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
 
-            {/* Lower-Third Content */}
-            <div className="relative z-10 mx-auto max-w-4xl px-6 text-center sm:px-10">
+            <div className="relative z-10 mx-auto max-w-4xl text-center">
                 <h1 className="text-2xl leading-[1.25] font-bold tracking-wide text-white uppercase sm:text-4xl lg:text-[42px]">
                     <span className="block">{WATCHMAN_HERO_DATA.titleLine1}</span>
                     <span className="block">{WATCHMAN_HERO_DATA.titleLine2}</span>

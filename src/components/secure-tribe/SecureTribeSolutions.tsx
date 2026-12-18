@@ -3,7 +3,7 @@ import { SECURE_TRIBE_SOLUTIONS_DATA } from "@/data/secureTribe";
 
 export function SecureTribeSolutions() {
     return (
-        <section className="relative w-full overflow-hidden bg-[#060919] py-20 sm:py-24 lg:py-28">
+        <section className="relative flex min-h-[calc(100vh-4rem)] w-full items-center overflow-hidden bg-[#060919] py-20 sm:py-24 lg:py-28">
             {/* Dark Wave Background */}
             <Image
                 src={SECURE_TRIBE_SOLUTIONS_DATA.bgImageSrc}
@@ -13,7 +13,7 @@ export function SecureTribeSolutions() {
             />
             <div className="absolute inset-0 bg-[#050816]/45" />
 
-            <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
+            <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-16">
                 <h2 className="max-w-2xl text-2xl leading-snug font-bold text-white sm:text-3xl lg:text-[32px]">
                     <span className="block">
                         {SECURE_TRIBE_SOLUTIONS_DATA.headingLine1}

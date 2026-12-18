@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StickySection } from "@/components/ui/StickySection";
 import { SecureTribeCta } from "@/components/secure-tribe/SecureTribeCta";
 import { SecureTribeHero } from "@/components/secure-tribe/SecureTribeHero";
 import { SecureTribeIntro } from "@/components/secure-tribe/SecureTribeIntro";
@@ -12,11 +13,22 @@ export const metadata: Metadata = {
 
 export default function SecureTribePage() {
     return (
-        <>
-            <SecureTribeHero />
-            <SecureTribeIntro />
-            <SecureTribeSolutions />
-            <SecureTribeCta />
-        </>
+        <div className="snap-page relative">
+            <StickySection zIndex={10} className="bg-slate-900">
+                <SecureTribeHero />
+            </StickySection>
+
+            <StickySection zIndex={20} className="bg-white">
+                <SecureTribeIntro />
+            </StickySection>
+
+            <StickySection zIndex={30} className="bg-[#F3F4F6]">
+                <SecureTribeSolutions />
+            </StickySection>
+
+            <StickySection zIndex={40} className="bg-white">
+                <SecureTribeCta />
+            </StickySection>
+        </div>
     );
 }

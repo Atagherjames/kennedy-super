@@ -4,9 +4,9 @@ import { WATCHMAN_INTRO_DATA } from "@/data/watchman";
 
 export function WatchmanIntro() {
     return (
-        <section className="w-full bg-[#F3F4F6] py-16 sm:py-20 lg:py-24">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
-                {/* Left Pre-Cutout PNG Image (Rendered directly without extra clipping) */}
+        <section className="flex min-h-[calc(100vh-4rem)] w-full items-center bg-[#F3F4F6] py-16 sm:py-20 lg:py-24">
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:px-16">
+                {/* Left Pre-Cutout PNG Image */}
                 <div className="flex justify-center lg:col-span-5">
                     <div className="relative h-[300px] w-[320px] sm:h-[340px] sm:w-[360px]">
                         <Image
